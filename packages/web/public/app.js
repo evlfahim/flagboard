@@ -7,6 +7,7 @@ async function load() {
   $('source').textContent = 'source: ' + state.data.source;
   renderSummary();
   renderOwners();
+  renderOwnersTable();
   render();
 }
 
@@ -14,10 +15,21 @@ function renderSummary() {
   const s = state.data.summary;
   const cards = [
     ['total', 'Total', ''], ['active', 'Active', 'active'], ['stale', 'Stale', 'stale'],
-    ['expired', 'Expired', 'expired'], ['archived', 'Archived', ''], ['removed', 'Removed', ''],
+    ['expired', 'Expired', 'expired'], ['actionable', 'Actionable', 'stale'],
+    ['archived', 'Archived', ''], ['removed', 'Removed', ''],
   ];
   $('summary').innerHTML = cards.map(([k, l, c]) =>
-    `<div class="stat ${c}"><div class="n">${s[k] ?? 0}</div><div class="l">${l}</div></div>`).join('');
+    `<div class="stat ${c}"><div class="n">${s[k] ?? 0}</div><div class="l">${l}</div></div>`).join('')
+    + `<div class="stat"><div class="n">${s.avgAgeDays}d</div><div class="l">Avg age</div></div>`
+    + `<div class="stat"><div class="n">${s.avgDaysToExpiry === null ? '—' : s.avgDaysToExpiry + 'd'}</div><div class="l">Avg to expiry</div></div>`;
+}
+
+function renderOwnersTable() {
+  const owners = state.data.summary.owners || [];
+  if (!owners.length) { $('owners').innerHTML = ''; return; }
+  $('owners').innerHTML = `<h2>By owner</h2><table class="owners-table"><thead><tr><th>Owner</th><th>Total</th><th>Active</th><th>Stale</th><th>Expired</th><th>Archived</th><th>Removed</th></tr></thead><tbody>`
+    + owners.map(o => `<tr><td>${escapeHtml(o.owner)}</td><td>${o.total}</td><td>${o.active}</td><td>${o.stale}</td><td>${o.expired}</td><td>${o.archived}</td><td>${o.removed}</td></tr>`).join('')
+    + `</tbody></table>`;
 }
 
 function renderOwners() {

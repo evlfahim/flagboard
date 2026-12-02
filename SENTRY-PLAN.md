@@ -37,7 +37,7 @@ Core logic (parser, store, staleness rules, report generator) lives in a framewo
 - [x] 4. Implement local store in core: JSON file or SQLite with CRUD and atomic writes, unit-test round-trip
 - [x] 5. Build CLI in packages/cli: `flagboard list`, `flagboard stale`, `flagboard export --format md`, checkable via `node packages/cli/dist/index.js stale`
 - [x] 6. Build web UI in packages/web: single-page board with search/filter/sort, served by `node packages/web/dist/server.js` on localhost
-- [ ] 7. Add summary dashboard: totals, expired, stale, per-owner counts, rendered from core
+- [x] 7. Add summary dashboard: totals, expired, stale, per-owner counts, rendered from core
 - [ ] 8. Add cleanup workflow: mark-for-removal with reason, archived state, export cleanup report
 - [ ] 9. Add CI gate: `flagboard stale --fail-on-expired` exits non-zero when expired flags exist
 - [ ] 10. Write VS Code extension in packages/vscode-ext: tree view of flags, commands for stale/export, wired to core

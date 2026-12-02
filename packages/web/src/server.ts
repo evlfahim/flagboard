@@ -8,6 +8,7 @@ import {
   parseFlags,
   detectFormat,
   evaluateFlags,
+  buildSummary,
   type Flag,
 } from '@flagboard/core';
 
@@ -56,16 +57,7 @@ const server = createServer(async (req, res) => {
     if (req.method === 'GET' && p === '/api/flags') {
       const { flags, source } = await loadFlags();
       const evaluated = evaluateFlags(flags);
-      const summary = {
-        total: evaluated.length,
-        active: evaluated.filter((e) => e.state === 'active').length,
-        stale: evaluated.filter((e) => e.state === 'stale').length,
-        expired: evaluated.filter((e) => e.state === 'expired').length,
-        archived: evaluated.filter((e) => e.state === 'archived').length,
-        removed: evaluated.filter((e) => e.state === 'removed').length,
-        byOwner: {} as Record<string, number>,
-      };
-      for (const e of evaluated) summary.byOwner[e.flag.owner] = (summary.byOwner[e.flag.owner] ?? 0) + 1;
+      const summary = buildSummary(evaluated);
       return sendJson(res, 200, { source, flags: evaluated, summary });
     }
 

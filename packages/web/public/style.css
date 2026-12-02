@@ -30,3 +30,10 @@ button.ghost { background:transparent; color:var(--muted); border:1px solid var(
 button:hover { filter:brightness(1.1); }
 .empty { padding:40px; text-align:center; color:var(--muted); }
 .reason { color:var(--muted); font-size:11px; }
+
+.owners { margin: 18px 0 4px; }
+.owners h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #6b7280; margin: 0 0 8px; }
+.owners-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.owners-table th, .owners-table td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #eef0f3; }
+.owners-table th { background: #f7f8fa; color: #6b7280; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+.owners-table tr:last-child td { border-bottom: none; }
