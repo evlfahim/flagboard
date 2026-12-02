@@ -1,0 +1,25 @@
+{
+  "name": "flagboard-vscode-ext",
+  "displayName": "FlagBoard",
+  "version": "0.1.0",
+  "publisher": "flagboard",
+  "private": true,
+  "description": "FlagBoard VS Code extension (scaffold)",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@flagboard/core": "*"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.6.0"
+  }
+}

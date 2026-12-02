@@ -31,7 +31,7 @@ TypeScript/Node (CLI + local web UI), SQLite via better-sqlite3 or plain JSON fi
 Core logic (parser, store, staleness rules, report generator) lives in a framework-free `core` package; the web UI and CLI are thin adapters over it. VS Code extension wraps the same core via a tree view and commands; a future Figma/GitHub Action can call the CLI.
 
 ## Steps
-- [ ] 1. Scaffold npm workspace: packages/core (TS), packages/cli, packages/web, packages/vscode-ext; add vitest and a sample flags.yaml
+- [x] 1. Scaffold npm workspace: packages/core (TS), packages/cli, packages/web, packages/vscode-ext; add vitest and a sample flags.yaml
 - [ ] 2. Implement flag parser in core: load YAML/JSON/CSV, validate schema (name, owner, status, createdAt, expiresAt), unit-test with fixtures
 - [ ] 3. Implement staleness engine in core: compute age, days-to-expiry, stale/expired/archived status, unit-test boundary cases
 - [ ] 4. Implement local store in core: JSON file or SQLite with CRUD and atomic writes, unit-test round-trip

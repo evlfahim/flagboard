@@ -1,0 +1,21 @@
+# Sample FlagBoard flags file
+flags:
+  - name: new-checkout
+    owner: payments-team
+    status: active
+    createdAt: 2024-01-15
+    expiresAt: 2025-06-01
+  - name: dark-mode
+    owner: design-team
+    status: active
+    createdAt: 2024-03-01
+  - name: legacy-billing
+    owner: platform-team
+    status: active
+    createdAt: 2023-06-01
+    expiresAt: 2024-12-01
+  - name: beta-search
+    owner: search-team
+    status: archived
+    createdAt: 2024-05-10
+    expiresAt: 2024-11-10
