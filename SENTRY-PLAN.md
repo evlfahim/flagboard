@@ -45,4 +45,4 @@ Core logic (parser, store, staleness rules, report generator) lives in a framewo
 - [x] 12. Add graceful error handling to web server listen (EADDRINUSE friendly message) and missing-store load (friendly 500/empty state)
 - [x] 13. Show archive reason in `flagboard list` output for archived flags
 - [x] 14. Make `flagboard stale` exit non-zero (or print a clear note) when expired flags exist even without --fail-on-expired
-- [ ] 15. Add a few end-to-end tests for CLI exit codes and web API error paths
+- [x] 15. Add a few end-to-end tests for CLI exit codes and web API error paths
