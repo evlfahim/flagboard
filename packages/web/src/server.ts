@@ -27,15 +27,30 @@ const MIME: Record<string, string> = {
   '.svg': 'image/svg+xml',
 };
 
+class LoadError extends Error {
+  constructor(message: string, readonly status: number = 500) { super(message); this.name = 'LoadError'; }
+}
+
 async function loadFlags(): Promise<{ flags: Flag[]; source: string }> {
   if (FILE_PATH) {
-    const content = await fs.readFile(FILE_PATH, 'utf8');
+    let content: string;
+    try {
+      content = await fs.readFile(FILE_PATH, 'utf8');
+    } catch (err: any) {
+      if (err?.code === 'ENOENT') throw new LoadError(`Flag file not found: ${FILE_PATH}`, 404);
+      throw new LoadError(`Cannot read flag file ${FILE_PATH}: ${err?.message ?? err}`, 500);
+    }
     const result = parseFlags(content, detectFormat(FILE_PATH));
     return { flags: result.flags, source: FILE_PATH };
   }
   const store = new FlagStore({ filePath: STORE_PATH });
-  const flags = await store.list();
-  return { flags, source: STORE_PATH };
+  try {
+    const flags = await store.list();
+    return { flags, source: STORE_PATH };
+  } catch (err: any) {
+    if (err?.code === 'ENOENT') return { flags: [], source: STORE_PATH };
+    throw new LoadError(`Cannot load store at ${STORE_PATH}: ${err?.message ?? err}`, 500);
+  }
 }
 
 function sendJson(res: import('node:http').ServerResponse, status: number, body: unknown): void {
@@ -111,8 +126,19 @@ const server = createServer(async (req, res) => {
 
     sendJson(res, 405, { error: 'method not allowed' });
   } catch (err: any) {
+    if (err instanceof LoadError) return sendJson(res, err.status, { error: err.message });
     sendJson(res, 500, { error: err?.message ?? 'internal error' });
   }
+});
+
+server.on('error', (err: any) => {
+  if (err?.code === 'EADDRINUSE') {
+    console.error(`flagboard web: port ${PORT} is already in use.`);
+    console.error(`Set PORT to a different port (e.g. PORT=4174) or stop the process using it.`);
+    process.exit(1);
+  }
+  console.error(`flagboard web: failed to start: ${err?.message ?? err}`);
+  process.exit(1);
 });
 
 server.listen(PORT, () => {
