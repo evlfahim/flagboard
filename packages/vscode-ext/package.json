@@ -4,12 +4,17 @@
   "version": "0.1.0",
   "publisher": "flagboard",
   "private": true,
-  "description": "FlagBoard VS Code extension (scaffold)",
+  "description": "FlagBoard: local-first feature-flag board \u2014 tree view of flags, stale/cleanup commands",
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Other"],
-  "activationEvents": ["onStartupFinished"],
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:flagboard.flags"
+  ],
   "main": "./dist/extension.js",
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -21,5 +26,37 @@
   "devDependencies": {
     "@types/vscode": "^1.85.0",
     "typescript": "^5.6.0"
+  },
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "flagboard.flags",
+          "name": "FlagBoard"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "flagboard.refresh",
+        "title": "FlagBoard: Refresh"
+      },
+      {
+        "command": "flagboard.showFlag",
+        "title": "FlagBoard: Show Flag"
+      },
+      {
+        "command": "flagboard.showStale",
+        "title": "FlagBoard: Show Stale Flags"
+      },
+      {
+        "command": "flagboard.exportReport",
+        "title": "FlagBoard: Export Cleanup Report"
+      },
+      {
+        "command": "flagboard.archiveFlag",
+        "title": "FlagBoard: Archive Flag"
+      }
+    ]
   }
 }
