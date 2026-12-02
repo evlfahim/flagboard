@@ -83,7 +83,7 @@ async function loadFlags(args: Args): Promise<{ flags: Flag[]; source: string }>
 function fmtDate(d: string | undefined): string { return d ?? '-'; }
 
 function printTable(evals: FlagEvaluation[]): void {
-  const header = ['NAME', 'OWNER', 'STATE', 'AGE', 'EXPIRES', 'DTE'];
+  const header = ['NAME', 'OWNER', 'STATE', 'AGE', 'EXPIRES', 'DTE', 'REASON'];
   const rows = evals.map((e) => [
     e.flag.name,
     e.flag.owner,
@@ -91,6 +91,7 @@ function printTable(evals: FlagEvaluation[]): void {
     `${e.ageDays}d`,
     fmtDate(e.flag.expiresAt),
     e.daysToExpiry === null ? '-' : `${e.daysToExpiry}d`,
+    e.state === 'archived' ? (e.flag.reason ?? '') : '',
   ]);
   const widths = header.map((h, i) => Math.max(h.length, ...rows.map((r) => r[i].length)));
   const line = (cells: string[]) => cells.map((c, i) => c.padEnd(widths[i])).join('  ').trimEnd();
