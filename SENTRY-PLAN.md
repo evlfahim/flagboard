@@ -41,4 +41,4 @@ Core logic (parser, store, staleness rules, report generator) lives in a framewo
 - [x] 8. Add cleanup workflow: mark-for-removal with reason, archived state, export cleanup report
 - [x] 9. Add CI gate: `flagboard stale --fail-on-expired` exits non-zero when expired flags exist
 - [x] 10. Write VS Code extension in packages/vscode-ext: tree view of flags, commands for stale/export, wired to core
-- [ ] 11. Write README: how to run CLI/web locally, how to import flags, how to package as VS Code plugin and as a library
+- [x] 11. Write README: how to run CLI/web locally, how to import flags, how to package as VS Code plugin and as a library
