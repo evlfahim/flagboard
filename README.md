@@ -45,8 +45,8 @@ node packages/cli/dist/index.js import samples/flags.yaml --replace
 # List flags
 node packages/cli/dist/index.js list
 
-# Stale/expired flags (CI gate: exits 1 if any expired)
-node packages/cli/dist/index.js stale --fail-on-expired
+# Stale/expired flags (exits 1 if any expired)
+node packages/cli/dist/index.js stale
 
 # Export report (md default, or html)
 node packages/cli/dist/index.js export --format md --output report.md
@@ -61,7 +61,7 @@ node packages/cli/dist/index.js restore new-checkout
 
 Or link the bin globally: `npm link --workspace packages/cli` then use `flagboard ...`.
 
-Useful flags: `--file <path>` (read from a file instead of the store), `--store <path>`, `--format md|html`, `--output <path>`, `--replace` (import), `--fail-on-expired` (stale). Run `flagboard --help` for the full list.
+Useful flags: `--file <path>` (read from a file instead of the store), `--store <path>`, `--format md|html`, `--output <path>`, `--replace` (import), `--fail-on-expired` (stale; expired flags now exit 1 by default). Run `flagboard --help` for the full list.
 
 ## Web UI
 
@@ -89,7 +89,7 @@ Schema: `name` (required), `owner`, `status` (active|archived|removed), `created
 ## CI gating
 
 ```sh
-flagboard stale --fail-on-expired
+flagboard stale
 ```
 
 Exits 0 when no expired flags exist, 1 otherwise — wire it into CI to block merges on expired flags.

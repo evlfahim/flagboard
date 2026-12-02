@@ -41,7 +41,7 @@ function usage(): string {
     '',
     'Commands:',
     '  list                List flags (optionally from a file)',
-    '  stale               List stale/expired flags (--fail-on-expired exits 1 if any expired)',
+    '  stale               List stale/expired flags (exits 1 if any expired)',
     '  export              Export report (--format md|html)',
     '  cleanup             Cleanup report (--format md|html)',
     '  archive <name>      Mark a flag for removal (--reason "...")',
@@ -54,7 +54,7 @@ function usage(): string {
     '  --format <fmt>      Export format: md (default) or html',
     '  --output <path>     Write export to file instead of stdout',
     '  --replace           Replace store contents on import',
-    '  --fail-on-expired   With `stale`, exit 1 if any expired flags exist',
+    '  --fail-on-expired   With `stale`, exit 1 if any expired flags exist (default behavior)',
     '  --help              Show this help',
   ].join('\n');
 }
@@ -156,12 +156,10 @@ async function main(): Promise<void> {
     const stale = evals.filter((e) => e.state === 'stale' || e.state === 'expired');
     if (stale.length === 0) { console.log('No stale or expired flags.'); return; }
     printTable(stale);
-    if (args.flags['fail-on-expired']) {
-      const expired = stale.filter((e) => e.state === 'expired');
-      if (expired.length > 0) {
-        console.error(`\n${expired.length} expired flag(s) found (--fail-on-expired)`);
-        process.exit(1);
-      }
+    const expired = stale.filter((e) => e.state === 'expired');
+    if (expired.length > 0) {
+      console.error(`\n${expired.length} expired flag(s) found`);
+      process.exit(1);
     }
     return;
   }
