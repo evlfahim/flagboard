@@ -37,3 +37,13 @@ button:hover { filter:brightness(1.1); }
 .owners-table th, .owners-table td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #eef0f3; }
 .owners-table th { background: #f7f8fa; color: #6b7280; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
 .owners-table tr:last-child td { border-bottom: none; }
+.cleanup { margin: 18px 0 4px; }
+.cleanup h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #6b7280; margin: 0 0 8px; }
+.cleanup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cleanup h3 { font-size: 12px; color: #374151; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .04em; }
+.cleanup ul { list-style: none; padding: 0; margin: 0; background: #fff; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.cleanup li { padding: 8px 12px; border-bottom: 1px solid #eef0f3; font-size: 13px; }
+.cleanup li:last-child { border-bottom: none; }
+.cleanup .muted { color: #6b7280; font-size: 12px; }
+.cleanup .reason { color: #6b7280; font-size: 12px; margin-top: 2px; font-style: italic; }
+@media (max-width: 800px) { .cleanup-grid { grid-template-columns: 1fr; } }

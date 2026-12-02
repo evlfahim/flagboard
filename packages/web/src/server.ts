@@ -9,6 +9,7 @@ import {
   detectFormat,
   evaluateFlags,
   buildSummary,
+  buildCleanupReport,
   type Flag,
 } from '@flagboard/core';
 
@@ -59,6 +60,12 @@ const server = createServer(async (req, res) => {
       const evaluated = evaluateFlags(flags);
       const summary = buildSummary(evaluated);
       return sendJson(res, 200, { source, flags: evaluated, summary });
+    }
+
+    if (req.method === 'GET' && p === '/api/cleanup') {
+      const { flags, source } = await loadFlags();
+      const report = buildCleanupReport(flags);
+      return sendJson(res, 200, { source, report });
     }
 
     if (req.method === 'POST' && p.startsWith('/api/flags/') && p.endsWith('/archive')) {

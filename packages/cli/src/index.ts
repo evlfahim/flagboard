@@ -6,6 +6,9 @@ import {
   parseFlags,
   detectFormat,
   evaluateFlags,
+  buildCleanupReport,
+  cleanupReportMarkdown,
+  cleanupReportHtml,
   type Flag,
   type FlagEvaluation,
 } from '@flagboard/core';
@@ -40,6 +43,9 @@ function usage(): string {
     '  list                List flags (optionally from a file)',
     '  stale               List stale/expired flags',
     '  export              Export report (--format md|html)',
+    '  cleanup             Cleanup report (--format md|html)',
+    '  archive <name>      Mark a flag for removal (--reason "...")',
+    '  restore <name>      Restore an archived flag',
     '  import <file>       Import flags from YAML/JSON/CSV/env into the store',
     '',
     'Options:',
@@ -148,6 +154,36 @@ async function main(): Promise<void> {
     const stale = evals.filter((e) => e.state === 'stale' || e.state === 'expired');
     if (stale.length === 0) { console.log('No stale or expired flags.'); return; }
     printTable(stale);
+    return;
+  }
+  if (cmd === 'archive') {
+    const name = args._[1];
+    if (!name) { console.error('archive requires a flag name'); process.exit(2); }
+    const storePath = (args.flags.store as string | undefined) ?? DEFAULT_STORE;
+    const store = new FlagStore({ filePath: storePath });
+    const reason = (args.flags.reason as string | undefined) ?? 'marked for removal';
+    const flag = await store.markForRemoval(name, reason);
+    if (!flag) { console.error(`flag '${name}' not found`); process.exit(1); }
+    console.log(`Archived ${flag.name} (${reason})`);
+    return;
+  }
+  if (cmd === 'restore') {
+    const name = args._[1];
+    if (!name) { console.error('restore requires a flag name'); process.exit(2); }
+    const storePath = (args.flags.store as string | undefined) ?? DEFAULT_STORE;
+    const store = new FlagStore({ filePath: storePath });
+    const flag = await store.setStatus(name, 'active');
+    if (!flag) { console.error(`flag '${name}' not found`); process.exit(1); }
+    console.log(`Restored ${flag.name}`);
+    return;
+  }
+  if (cmd === 'cleanup') {
+    const report = buildCleanupReport(flags);
+    const fmt = (args.flags.format as string | undefined) ?? 'md';
+    const out = fmt === 'html' ? cleanupReportHtml(report, source) : cleanupReportMarkdown(report, source);
+    const output = args.flags.output as string | undefined;
+    if (output) { await fs.writeFile(output, out, 'utf8'); console.log(`Wrote ${fmt} cleanup report to ${output}`); }
+    else console.log(out);
     return;
   }
   if (cmd === 'export') {

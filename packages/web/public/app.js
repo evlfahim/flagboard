@@ -8,6 +8,7 @@ async function load() {
   renderSummary();
   renderOwners();
   renderOwnersTable();
+  renderCleanup();
   render();
 }
 
@@ -22,6 +23,17 @@ function renderSummary() {
     `<div class="stat ${c}"><div class="n">${s[k] ?? 0}</div><div class="l">${l}</div></div>`).join('')
     + `<div class="stat"><div class="n">${s.avgAgeDays}d</div><div class="l">Avg age</div></div>`
     + `<div class="stat"><div class="n">${s.avgDaysToExpiry === null ? '—' : s.avgDaysToExpiry + 'd'}</div><div class="l">Avg to expiry</div></div>`;
+}
+
+async function renderCleanup() {
+  try {
+    const res = await fetch('/api/cleanup');
+    const data = await res.json();
+    const r = data.report;
+    const el = $('cleanup');
+    if (!r.actionable.length && !r.archived.length) { el.innerHTML = ''; return; }
+    el.innerHTML = `<h2>Cleanup queue</h2><div class="cleanup-grid"><div><h3>Actionable (${r.actionable.length})</h3><ul>${r.actionable.map(i => `<li><strong>${escapeHtml(i.flag.name)}</strong> <span class="badge ${i.state}">${i.state}</span> <span class="muted">${escapeHtml(i.flag.owner)} · ${i.ageDays}d</span></li>`).join('')}</ul></div><div><h3>Archived (${r.archived.length})</h3><ul>${r.archived.map(i => `<li><strong>${escapeHtml(i.flag.name)}</strong> <span class="muted">${escapeHtml(i.flag.owner)} · ${i.ageDays}d</span>${i.reason ? `<div class="reason">${escapeHtml(i.reason)}</div>` : ''}</li>`).join('')}</ul></div></div>`;
+  } catch (e) { /* ignore */ }
 }
 
 function renderOwnersTable() {
