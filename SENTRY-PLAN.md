@@ -35,7 +35,7 @@ Core logic (parser, store, staleness rules, report generator) lives in a framewo
 - [x] 2. Implement flag parser in core: load YAML/JSON/CSV, validate schema (name, owner, status, createdAt, expiresAt), unit-test with fixtures
 - [x] 3. Implement staleness engine in core: compute age, days-to-expiry, stale/expired/archived status, unit-test boundary cases
 - [x] 4. Implement local store in core: JSON file or SQLite with CRUD and atomic writes, unit-test round-trip
-- [ ] 5. Build CLI in packages/cli: `flagboard list`, `flagboard stale`, `flagboard export --format md`, checkable via `node packages/cli/dist/index.js stale`
+- [x] 5. Build CLI in packages/cli: `flagboard list`, `flagboard stale`, `flagboard export --format md`, checkable via `node packages/cli/dist/index.js stale`
 - [ ] 6. Build web UI in packages/web: single-page board with search/filter/sort, served by `node packages/web/dist/server.js` on localhost
 - [ ] 7. Add summary dashboard: totals, expired, stale, per-owner counts, rendered from core
 - [ ] 8. Add cleanup workflow: mark-for-removal with reason, archived state, export cleanup report
