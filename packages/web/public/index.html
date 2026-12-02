@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlagBoard</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>🚩 FlagBoard</h1>
+  <div id="source" class="source"></div>
+</header>
+<section id="summary" class="summary"></section>
+<section class="controls">
+  <input id="search" type="search" placeholder="Search flags…" autocomplete="off">
+  <select id="filter-owner"><option value="">All owners</option></select>
+  <select id="filter-state">
+    <option value="">All states</option>
+    <option value="active">Active</option>
+    <option value="stale">Stale</option>
+    <option value="expired">Expired</option>
+    <option value="archived">Archived</option>
+    <option value="removed">Removed</option>
+  </select>
+  <select id="sort">
+    <option value="staleness">Sort: staleness</option>
+    <option value="age">Sort: age (oldest)</option>
+    <option value="expiry">Sort: expiry (soonest)</option>
+    <option value="name">Sort: name</option>
+    <option value="owner">Sort: owner</option>
+  </select>
+</section>
+<main>
+  <table id="board">
+    <thead>
+      <tr><th>Flag</th><th>Owner</th><th>State</th><th>Created</th><th>Expires</th><th>Age</th><th>Actions</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div id="empty" class="empty" hidden>No flags match. Import flags via the CLI or edit the store.</div>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

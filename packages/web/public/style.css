@@ -1,0 +1,32 @@
+:root { color-scheme: light dark; --bg:#0f1115; --panel:#171a21; --line:#262b36; --text:#e6e9ef; --muted:#8b93a3; --accent:#5b8cff; --warn:#ffb020; --bad:#ff5c5c; --ok:#3ddc84; }
+* { box-sizing: border-box; }
+body { margin:0; font:14px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--text); }
+header { display:flex; align-items:baseline; justify-content:space-between; padding:18px 24px 8px; }
+h1 { font-size:22px; margin:0; }
+.source { color:var(--muted); font-size:12px; font-family:ui-monospace,monospace; }
+.summary { display:flex; gap:10px; flex-wrap:wrap; padding:8px 24px 16px; }
+.stat { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 14px; min-width:96px; }
+.stat .n { font-size:22px; font-weight:700; }
+.stat .l { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+.stat.expired .n { color:var(--bad); } .stat.stale .n { color:var(--warn); } .stat.active .n { color:var(--ok); }
+.controls { display:flex; gap:8px; padding:0 24px 12px; flex-wrap:wrap; }
+.controls input, .controls select { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font:inherit; }
+.controls input { flex:1; min-width:180px; }
+main { padding:0 24px 32px; }
+table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); }
+th { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:rgba(255,255,255,.02); }
+.badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; }
+.badge.active { background:rgba(61,220,132,.15); color:var(--ok); }
+.badge.stale { background:rgba(255,176,32,.15); color:var(--warn); }
+.badge.expired { background:rgba(255,92,92,.18); color:var(--bad); }
+.badge.archived { background:rgba(139,147,163,.18); color:var(--muted); }
+.badge.removed { background:rgba(139,147,163,.1); color:var(--muted); text-decoration:line-through; }
+.mono { font-family:ui-monospace,monospace; font-size:12px; }
+button { background:var(--accent); color:#fff; border:none; border-radius:6px; padding:5px 10px; cursor:pointer; font:inherit; font-size:12px; }
+button.ghost { background:transparent; color:var(--muted); border:1px solid var(--line); }
+button:hover { filter:brightness(1.1); }
+.empty { padding:40px; text-align:center; color:var(--muted); }
+.reason { color:var(--muted); font-size:11px; }
