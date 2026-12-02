@@ -1,0 +1,10 @@
+flags:
+  - name: new-checkout
+    owner: payments-team
+    status: active
+    createdAt: 2024-01-15
+    expiresAt: 2025-06-01
+  - name: dark-mode
+    owner: design-team
+    status: archived
+    createdAt: 2024-03-01

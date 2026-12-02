@@ -1,0 +1,17 @@
+flags:
+  - name: ""
+    owner: payments-team
+    status: active
+    createdAt: 2024-01-15
+  - name: bad-date
+    owner: team
+    status: active
+    createdAt: not-a-date
+  - name: bad-status
+    owner: team
+    status: bogus
+    createdAt: 2024-01-15
+  - name: ok-flag
+    owner: team
+    status: active
+    createdAt: 2024-01-15

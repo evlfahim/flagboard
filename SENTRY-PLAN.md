@@ -32,7 +32,7 @@ Core logic (parser, store, staleness rules, report generator) lives in a framewo
 
 ## Steps
 - [x] 1. Scaffold npm workspace: packages/core (TS), packages/cli, packages/web, packages/vscode-ext; add vitest and a sample flags.yaml
-- [ ] 2. Implement flag parser in core: load YAML/JSON/CSV, validate schema (name, owner, status, createdAt, expiresAt), unit-test with fixtures
+- [x] 2. Implement flag parser in core: load YAML/JSON/CSV, validate schema (name, owner, status, createdAt, expiresAt), unit-test with fixtures
 - [ ] 3. Implement staleness engine in core: compute age, days-to-expiry, stale/expired/archived status, unit-test boundary cases
 - [ ] 4. Implement local store in core: JSON file or SQLite with CRUD and atomic writes, unit-test round-trip
 - [ ] 5. Build CLI in packages/cli: `flagboard list`, `flagboard stale`, `flagboard export --format md`, checkable via `node packages/cli/dist/index.js stale`

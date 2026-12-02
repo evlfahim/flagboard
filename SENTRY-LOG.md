@@ -1,0 +1,1 @@
+- 2026-12-02 08:16 Step 1 done: Scaffolded npm workspace with packages/core (TS, ESM, dist build), packages/cli (bin flagboard), packages/web (server stub), packages/vscode-ext (extension stub), vitest config, sample samples/flags.yaml, and a smoke test. `npm install`, `npm run build` and `npm test` all pass.
