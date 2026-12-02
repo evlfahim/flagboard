@@ -42,3 +42,7 @@ Core logic (parser, store, staleness rules, report generator) lives in a framewo
 - [x] 9. Add CI gate: `flagboard stale --fail-on-expired` exits non-zero when expired flags exist
 - [x] 10. Write VS Code extension in packages/vscode-ext: tree view of flags, commands for stale/export, wired to core
 - [x] 11. Write README: how to run CLI/web locally, how to import flags, how to package as VS Code plugin and as a library
+- [ ] 12. Add graceful error handling to web server listen (EADDRINUSE friendly message) and missing-store load (friendly 500/empty state)
+- [ ] 13. Show archive reason in `flagboard list` output for archived flags
+- [ ] 14. Make `flagboard stale` exit non-zero (or print a clear note) when expired flags exist even without --fail-on-expired
+- [ ] 15. Add a few end-to-end tests for CLI exit codes and web API error paths
